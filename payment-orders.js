@@ -181,7 +181,6 @@
         setText('proPaymentStatusMessage', message);
         populateStatusSummary(currentOrder, stage || 'Đang kiểm tra');
         setVisible('proPaymentWelcomeBenefits', false);
-        setVisible('proPaymentWelcomeCanva', false);
         setVisible('proPaymentStatusTiming', state !== 'error', 'flex');
         setVisible('proPaymentStatusSupport', showSupport, 'inline-block');
         setText('proPaymentStatusCloseButton', state === 'error' ? 'Đóng' : 'Kiểm tra sau');
@@ -192,7 +191,6 @@
         const expiry = order.entitlementAfter?.proExpiresAt;
         const credits = Number(order.entitlementAfter?.credits || 40);
         setVisible('proPaymentWelcomeBenefits', false);
-        setVisible('proPaymentWelcomeCanva', false);
         setVisible('proPaymentStatusTiming', true, 'flex');
         setVisible('proPaymentStatusSupport', true, 'inline-block');
         setText('proPaymentStatusCloseButton', 'Kiểm tra sau');
@@ -240,7 +238,6 @@
                 setText('proPaymentWelcomeCredits', `${credits.toLocaleString('vi-VN')} credits`);
                 setText('proPaymentWelcomeExpiry', formatDate(expiry));
                 setVisible('proPaymentWelcomeBenefits', true, 'grid');
-                setVisible('proPaymentWelcomeCanva', true, 'block');
                 setVisible('proPaymentStatusTiming', false);
                 setVisible('proPaymentStatusSupport', false);
                 setText('proPaymentStatusCloseButton', 'Đóng');

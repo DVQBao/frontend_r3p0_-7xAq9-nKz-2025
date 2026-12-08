@@ -10985,14 +10985,6 @@ Nếu cần thêm lượt đổi tài khoản, vui lòng liên hệ Support qua 
                     </div>
                 </div>
 
-                <p id="proPaymentWelcomeCanva" class="pro-payment-welcome-canva" style="display:none;">
-                    <span class="pro-payment-welcome-canva-line">Theo chương trình ưu đãi của Tiệm Bánh Netflix, bạn còn được nhận
-                        <strong>miễn phí 01 slot Canva Pro</strong> để trải nghiệm.</span>
-                    <span class="pro-payment-welcome-canva-line">Vui lòng
-                        <a href="https://www.facebook.com/tiembanh4k/" target="_blank" rel="noopener noreferrer">Liên hệ Support</a>
-                        để cung cấp thông tin.</span>
-                </p>
-
                 <div id="proPaymentStatusTiming" class="pro-payment-status-timing">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
                     <span>Thời gian xử lý thông thường từ 5–30 phút. Ngoài giờ làm việc có thể lâu hơn.</span>
@@ -11768,38 +11760,6 @@ Nếu cần thêm lượt đổi tài khoản, vui lòng liên hệ Support qua 
             font-weight: 850;
         }
 
-        .pro-payment-welcome-canva {
-            margin: -2px 0 14px;
-            color: #cbd5e1;
-            font-size: .76rem;
-            line-height: 1.55;
-            text-align: justify;
-            text-align-last: left;
-        }
-
-        .pro-payment-welcome-canva strong {
-            color: #fde68a;
-            font-weight: 800;
-        }
-
-        .pro-payment-welcome-canva-line {
-            display: block;
-            margin: 0;
-            line-height: inherit;
-        }
-
-        .pro-payment-welcome-canva a {
-            color: #60a5fa !important;
-            font-weight: 750;
-            text-decoration: underline !important;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 3px;
-        }
-
-        .pro-payment-welcome-canva a:hover {
-            color: #93c5fd !important;
-        }
-
         .pro-payment-status-timing {
             display: flex;
             align-items: flex-start;
@@ -12066,12 +12026,6 @@ Nếu cần thêm lượt đổi tài khoản, vui lòng liên hệ Support qua 
 
             .pro-payment-welcome-benefits strong {
                 font-size: .61rem;
-            }
-
-            .pro-payment-welcome-canva {
-                margin: -1px 0 10px;
-                font-size: .62rem;
-                line-height: 1.6;
             }
 
             .pro-payment-status-timing {
@@ -15222,44 +15176,6 @@ Nếu cần thêm lượt đổi tài khoản, vui lòng liên hệ Support qua 
     <script src="auth.js"></script>
     <script src="promotions.js"></script>
     <script src="payment-orders.js"></script>
-    <script>
-        (function openPendingPostLoginProUpgrade() {
-            const intentKey = 'tiembanh_open_pro_upgrade_after_login';
-            if (sessionStorage.getItem(intentKey) !== '1') return;
-
-            let attempts = 0;
-            const maxAttempts = 20;
-
-            function openUpgradeFlow() {
-                if (!localStorage.getItem('auth_token')) {
-                    sessionStorage.removeItem(intentKey);
-                    return;
-                }
-
-                if (typeof window.openPaymentModal === 'function') {
-                    sessionStorage.removeItem(intentKey);
-                    window.openPaymentModal('pro', '40.000đ/tháng', 'pro');
-                    return;
-                }
-
-                attempts += 1;
-                if (attempts >= maxAttempts) {
-                    sessionStorage.removeItem(intentKey);
-                    console.error('Không thể mở luồng nâng cấp/gia hạn PRO sau đăng nhập.');
-                    return;
-                }
-
-                setTimeout(openUpgradeFlow, 100);
-            }
-
-            const scheduleUpgradeFlow = () => setTimeout(openUpgradeFlow, 300);
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', scheduleUpgradeFlow, { once: true });
-            } else {
-                scheduleUpgradeFlow();
-            }
-        })();
-    </script>
     <script src="cookie-retry-handler.js"></script>
     <script>
         // Reuse the Digital Upgrade catalog in advertising modals.
