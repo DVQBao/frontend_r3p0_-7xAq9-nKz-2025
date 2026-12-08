@@ -24,7 +24,8 @@ assert.match(adminHtml, /orders\/lookup\/\$\{encodeURIComponent\(code\)\}/);
 assert.match(adminHtml, /data-label="Tài khoản"/);
 assert.doesNotMatch(adminHtml, /Xác nhận hàng loạt[^<]*thanh toán/i);
 assert.doesNotMatch(source, /\.plan\s*=\s*['"]pro['"]/);
-assert.doesNotMatch(source, /location\.reload\(/);
+assert.doesNotMatch(source, /proPaymentWelcomeCanva/);
+assert.doesNotMatch(publicHtml, /pro-payment-welcome-canva|Canva Pro/);
 assert.match(publicHtml, /font-family: var\(--desktop-home-font-family\)/);
 assert.match(publicHtml, /font-family: var\(--mobile-font-family\)/);
 
@@ -59,6 +60,7 @@ const storage = new Map([['auth_token', 'test-token']]);
 const listeners = {};
 let intervalCallback = null;
 let profileRefreshes = 0;
+let reloads = 0;
 let orderStatus = 'awaiting_payment';
 const baseOrder = {
     orderCode: 'TB23456789',
@@ -76,7 +78,7 @@ const windowMock = {
     setInterval: callback => { intervalCallback = callback; return 1; },
     clearInterval: () => { intervalCallback = null; },
     refreshUserFromDatabase: async () => { profileRefreshes += 1; },
-    location: { reload: () => {} }
+    location: { reload: () => { reloads += 1; } }
 };
 
 const context = {
@@ -138,9 +140,12 @@ vm.runInNewContext(source, context);
     orderStatus = 'completed';
     await windowMock.handleProPaymentClaim();
     await Promise.resolve();
-    assert.strictEqual(elements.get('proPaymentStatusTitle').textContent, 'Chào mừng bạn đến với PRO!');
-    assert.strictEqual(elements.get('proPaymentStatusActionButton').textContent, 'Bắt đầu trải nghiệm PRO');
+    assert.strictEqual(elements.get('proPaymentStatusTitle').textContent, 'Welcome, PRO Member!');
+    assert.strictEqual(elements.get('proPaymentStatusActionButton').textContent, 'Gọi món thôi!!!');
     assert.strictEqual(profileRefreshes, 1);
+    assert.strictEqual(reloads, 0, 'Completing an order must wait for the customer to continue');
+    await windowMock.handleProPaymentStatusAction();
+    assert.strictEqual(reloads, 1);
 
     await listeners['tiembanh:payment-ready']({ detail: { productType: 'credits' } });
     assert.strictEqual(elements.get('proPaymentClaimButton').style.display, 'none');
